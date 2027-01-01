@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bankwide Data Quality Remediation & Governance — Dimas Rafly</title>
+  <meta name="description" content="Leading end-to-end remediation of ~110,000 historical customer data anomalies to achieve on-time regulatory and internal audit closure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+    .kpi-box span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .slider-field {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .slider-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .slider-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#case-studies" class="back-link">&larr; Back to Featured Case Studies</a>
+        <div class="case-meta">
+          <span class="case-number">CASE 04</span>
+          <span class="case-tag tag-accent">Data Governance • Regulatory Audit</span>
+        </div>
+        <h1 class="case-detail-title">Bankwide Data Quality Remediation & Governance</h1>
+        <p class="case-lead">Leading end-to-end remediation of ~110,000 historical customer data anomalies to achieve on-time regulatory and internal audit closure.</p>
+
+        <div class="exec-strip" aria-label="Project executive summary">
+          <div class="exec-item"><span>Role</span><strong>Project Lead & OJK Exam Data PIC</strong></div>
+          <div class="exec-item"><span>Scale</span><strong>~110K Anomalies (~20–30K CIFs)</strong></div>
+          <div class="exec-item"><span>Timeline</span><strong>Aug 2025 – May 2026</strong></div>
+          <div class="exec-item"><span>Audit Outcome</span><strong>>90% Active + Berita Acara Closure</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="prose-block">
+          <h2>Problem &amp; Regulatory Audit Context</h2>
+          <p>
+            Appointed by the Division Head as project lead—and primary customer data (CIF) point of contact during regulatory examination—I led a bankwide data quality remediation initiative addressing combined findings from external regulators (<strong>OJK, LPS</strong>) and internal audit (<strong>SKAI</strong>).
+          </p>
+          <p>
+            Scanning historical records accumulated since the bank&rsquo;s inception uncovered <strong>~110,000 data anomalies across ~20,000&ndash;30,000 customer profiles (CIFs)</strong>, spanning tax ID changes, risk profiles, income ranges, corporate classifications, identity formats, and supporting legal documentation.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>End-to-End Remediation &amp; Authority Matrix</h2>
+          <p>
+            Attempting to resolve 110,000 anomalies purely through manual branch customer outreach would have overwhelmed all 21 branches and missed audit deadlines. Instead, I structured an end-to-end governance framework:
+          </p>
+          <ol>
+            <li><strong>Full-History SQL Scanning &amp; Preventive Detection:</strong> Translated auditor sample findings into comprehensive SQL queries scanning all historical records, while embedding ongoing preventive queries so new anomalies are caught before external audits.</li>
+            <li><strong>Root-Cause &amp; Severity Prioritization:</strong> Separated system-level validation gaps from human input errors to inform short- and long-term fixes.</li>
+            <li><strong>Compliance Authority Matrix:</strong> Mapped every anomaly type against regulatory rules to separate fixes permissible centrally from those requiring customer documents or passive notice.</li>
+          </ol>
+
+          <table class="data-table" aria-label="Compliance remediation authority matrix">
+            <thead>
+              <tr>
+                <th>Remediation Tier</th>
+                <th>Governance Rule &amp; Examples (Sanitized)</th>
+                <th>Execution Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tier 1: Direct Central Fix</strong><br /><span class="badge-inline badge-ok">No Customer Consent Needed</span></td>
+                <td>Standardized corporate NPWP (15 &rarr; 16 digits), aligned system risk profiles, income range mappings, and company entity types.</td>
+                <td><strong>~30,000 anomalies</strong> resolved directly</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 2: Branch Document Update</strong><br /><span class="badge-inline badge-muted">Active Verification</span></td>
+                <td>Coordinated targeted document collection and core system updates across 21 branches prioritized by severity.</td>
+                <td><strong>21 branches</strong> tracked to schedule</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 3: Passive Confirmation</strong><br /><span class="badge-inline badge-muted">Outreach Campaign</span></td>
+                <td>Dispatched official WhatsApp and email data-update confirmations for hard-to-reach customer segments.</td>
+                <td><strong>~13,000 CIFs</strong> notified</td>
+              </tr>
+              <tr>
+                <td><strong>Tier 4: Formal Audit Closure</strong><br /><span class="badge-inline badge-warn">Berita Acara</span></td>
+                <td>Legacy dormant records unreachable despite documented call reports, site visits, and letters formally ring-fenced under official <em>Berita Acara</em>.</td>
+                <td><strong>~10% residual</strong> formally closed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-block">
+          <h2>Verified Impact</h2>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>~110K</strong>
+              <span>Historical anomalies identified &amp; governed</span>
+            </div>
+            <div class="kpi-box">
+              <strong>&gt; 90%</strong>
+              <span>Active remediation completed on time (May 2026)</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Full Closure</strong>
+              <span>Audit resolution incl. formal Berita Acara</span>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            Delivered on schedule in <strong>May 2026</strong>, active remediation surpassed the <strong>&gt;90% completion target</strong>, while the remaining ~10% unreachable legacy profiles were formally closed through auditable <em>Berita Acara</em> documentation—achieving complete audit resolution alongside preventive ongoing SQL monitoring.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">SQL</span>
+            <span class="pill">Data Cleansing &amp; Remediation</span>
+            <span class="pill">Regulatory Compliance (OJK / LPS / SKAI)</span>
+            <span class="pill">Root-Cause Analysis</span>
+            <span class="pill">Project Leadership</span>
+            <span class="pill">Risk Prioritization</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="03-branch-productivity.html" class="btn btn-secondary">&larr; Prev: Branch Productivity</a>
+          <a href="05-operating-cost-review.html" class="btn btn-primary">Next: Operating Cost Review &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

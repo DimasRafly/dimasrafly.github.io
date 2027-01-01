@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Workflow Automation — Dimas Rafly</title>
+  <meta name="description" content="Designing email-triggered AI workflows with strict guardrails and approval gates to eliminate manual document errors across 21 branches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+    .kpi-box span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .slider-field {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .slider-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .slider-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#case-studies" class="back-link">&larr; Back to Featured Case Studies</a>
+        <div class="case-meta">
+          <span class="case-number">CASE 01</span>
+          <span class="case-tag tag-accent">Flagship • AI & Automation</span>
+        </div>
+        <h1 class="case-detail-title">AI Workflow Automation</h1>
+        <p class="case-lead">Designing email-triggered AI workflows with strict guardrails and approval gates to eliminate manual document errors across 21 branches.</p>
+
+        <div class="exec-strip" aria-label="Project executive summary">
+          <div class="exec-item"><span>Role</span><strong>AI Initiative Project Leader</strong></div>
+          <div class="exec-item"><span>Scope</span><strong>21 Branches • 3 Live Workflows</strong></div>
+          <div class="exec-item"><span>Timeline</span><strong>Jan 2026 – Present</strong></div>
+          <div class="exec-item"><span>Key Outcome</span><strong>>200 Docs/Yr • 0 Human Errors</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="prose-block">
+          <h2>Problem &amp; Operational Context</h2>
+          <p>
+            Across 21 banking branches, high-frequency administrative requests and compliance progress updates arrived at head office via free-text emails. Processing these requests manually created two chronic operational risks:
+          </p>
+          <ul>
+            <li><strong>Document turnaround &amp; human error:</strong> Issuing operational assignment letters routinely took several hours up to next-day (H+1) post-approval, with manual typos in dates, reference numbers, or recipient attachments occurring on nearly every draft.</li>
+            <li><strong>Tracker fatigue:</strong> Staff spent repetitive hours reading unstructured branch email replies to update legal document validity and compliance trackers manually.</li>
+          </ul>
+        </div>
+
+        <div class="prose-block">
+          <h2>Architecture &amp; Human-in-the-Loop Controls</h2>
+          <p>
+            Under a Board-mandated AI transformation initiative (with biweekly progress reporting to Directors), I designed an email-triggered multi-workflow AI architecture combining <strong>Google Workspace Studio</strong> and <strong>Google Apps Script</strong>. Rather than allowing unconstrained automation, the pipeline enforces strict operational guardrails supervised by <strong>1 PIC via exception-only review</strong>:
+          </p>
+
+          <div class="diagram-wrap" role="img" aria-label="Email-triggered AI workflow diagram with guardrails and approval gate">
+            <svg viewBox="0 0 860 150" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="min-width:660px;font-family:'Inter',sans-serif;">
+              <rect x="10" y="35" width="140" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="80" y="67" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">1. Branch Email</text>
+              <text x="80" y="86" text-anchor="middle" font-size="11" fill="#64748b">Free-text request</text>
+
+              <line x1="150" y1="73" x2="182" y2="73" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="182,68 192,73 182,78" fill="#1e3a5f"/>
+
+              <rect x="194" y="35" width="145" height="76" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="266" y="67" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a5f">2. AI Extraction</text>
+              <text x="266" y="86" text-anchor="middle" font-size="11" fill="#334155">Parse core fields</text>
+
+              <line x1="339" y1="73" x2="371" y2="73" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="371,68 381,73 371,78" fill="#1e3a5f"/>
+
+              <rect x="383" y="25" width="160" height="96" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="463" y="57" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">3. Guardrail Filter</text>
+              <text x="463" y="76" text-anchor="middle" font-size="11" fill="#78350f">Business rules +</text>
+              <text x="463" y="93" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">IGNORE incomplete</text>
+
+              <line x1="543" y1="73" x2="575" y2="73" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="575,68 585,73 575,78" fill="#1e3a5f"/>
+
+              <rect x="587" y="35" width="125" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="649" y="67" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4. Approval Gate</text>
+              <text x="649" y="86" text-anchor="middle" font-size="11" fill="#64748b">Leader sign-off</text>
+
+              <line x1="712" y1="73" x2="736" y2="73" stroke="#0f766e" stroke-width="1.8"/>
+              <polygon points="736,68 746,73 736,78" fill="#0f766e"/>
+
+              <rect x="748" y="35" width="104" height="76" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+              <text x="800" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">5. Auto-Doc</text>
+              <text x="800" y="82" text-anchor="middle" font-size="11" fill="#0f766e">&amp; Tracker</text>
+              <text x="800" y="98" text-anchor="middle" font-size="10" fill="#334155">1-PIC oversight</text>
+            </svg>
+            <p class="caption-note">Sanitized workflow architecture: incomplete or ambiguous branch replies trigger an IGNORE guardrail to protect tracker integrity.</p>
+          </div>
+
+          <ul>
+            <li><strong>Entity Extraction &amp; Business Logic:</strong> Parses unstructured Indonesian email replies into standardized fields and computes renewal/reminder schedules (such as +6 months validity and +21 days advance alerts).</li>
+            <li><strong>Database Protection (<code>IGNORE</code> Filter):</strong> Any reply missing mandatory parameters is flagged and held rather than written to Google Sheets, preventing silent data corruption.</li>
+            <li><strong>Approval Gate &amp; Handover Readiness:</strong> Official documents generate and dispatch automatically only after leadership approval, backed by technical documentation and non-technical user guidelines (<em>juknis</em>).</li>
+          </ul>
+        </div>
+
+        <div class="prose-block">
+          <h2>Three Live Production Workflows &amp; Verified Impact</h2>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>&gt; 200 / yr</strong>
+              <span>Assignment letters automated in 2026</span>
+            </div>
+            <div class="kpi-box">
+              <strong>0 errors</strong>
+              <span>Human typos/misroutes post-deployment</span>
+            </div>
+            <div class="kpi-box">
+              <strong>3 live flows</strong>
+              <span>Supervised by 1 PIC (exception-only)</span>
+            </div>
+          </div>
+          <table class="data-table" aria-label="Summary of three live AI workflows">
+            <thead>
+              <tr>
+                <th>Production Workflow</th>
+                <th>Operational Scope</th>
+                <th>Verified Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Assignment Letter Pipeline</strong></td>
+                <td>Standardized intake &rarr; AI sheet update &rarr; Apps Script doc build &rarr; auto-send post-approval</td>
+                <td>Cut turnaround from hours/H+1 to immediate post-approval dispatch across &gt;200 letters/year (2026) with 0 human errors.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Branch Legal Document Agent</strong></td>
+                <td>Reads free-text branch email updates (~10&ndash;15 active branches/week) for bank book legality</td>
+                <td>Automates +6-month / +21-day reminder logic while filtering incomplete replies automatically.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Branch Monitoring Assistant</strong></td>
+                <td>Auto-updates recurring compliance tracker items from incoming branch correspondence</td>
+                <td>Live on initial priority items with modular architecture ready to scale to cash opname, stock opname, and deposit renewals.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">AI Agent Architecture</span>
+            <span class="pill">Google Workspace Studio</span>
+            <span class="pill">Google Apps Script</span>
+            <span class="pill">Human-in-the-Loop Governance</span>
+            <span class="pill">Google Sheets</span>
+            <span class="pill">Process Engineering</span>
+            <span class="pill">Technical &amp; User Documentation</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="../index.html#case-studies" class="btn btn-secondary">&larr; All Case Studies</a>
+          <a href="02-vendor-billing-recon.html" class="btn btn-primary">Next: Vendor Billing Recon &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

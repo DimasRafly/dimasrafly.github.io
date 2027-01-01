@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operating Cost (Opex) Reporting Redesign — Dimas Rafly</title>
+  <meta name="description" content="Pivoting from statistical Z-Score anomaly detection to an intuitive quarterly ±10% QoQ framework to drive real management adoption across 21 branches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+    .kpi-box span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .slider-field {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .slider-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .slider-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#case-studies" class="back-link">&larr; Back to Featured Case Studies</a>
+        <div class="case-meta">
+          <span class="case-number">CASE 05</span>
+          <span class="case-tag tag-accent">Management Reporting • Analytics Design</span>
+        </div>
+        <h1 class="case-detail-title">Operating Cost (Opex) Reporting Redesign</h1>
+        <p class="case-lead">Pivoting from statistical Z-Score anomaly detection to an intuitive quarterly ±10% QoQ framework to drive real management adoption across 21 branches.</p>
+
+        <div class="exec-strip" aria-label="Project executive summary">
+          <div class="exec-item"><span>Role</span><strong>Operational Data Analyst</strong></div>
+          <div class="exec-item"><span>Coverage</span><strong>21 Branches • 17 Categories</strong></div>
+          <div class="exec-item"><span>Go-Live</span><strong>January 2027 (Q3 '26 Baseline)</strong></div>
+          <div class="exec-item"><span>Stakeholders</span><strong>Branch Managers & Business Heads</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="prose-block">
+          <h2>Problem &amp; Internal Audit Context</h2>
+          <p>
+            Internal audit (<strong>SKAI</strong>) highlighted a governance gap in branch Operating Expense (Opex) monitoring: although all 21 branches received monthly expense files, the distribution consisted of raw Excel exports without variance context, materiality framing, or executive commentary. Branch leaders lacked clear signals on what required action.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Analytics Design Pivot: From Statistical Z-Score to Actionable QoQ Rules</h2>
+          <p>
+            A central lesson of this project was knowing when to pivot away from statistical complexity so management would actually use the report:
+          </p>
+
+          <table class="data-table" aria-label="Comparison between Z-Score prototype and adopted QoQ framework">
+            <thead>
+              <tr>
+                <th>Design Dimension</th>
+                <th>Phase 1 Prototype: Statistical Z-Score</th>
+                <th>Phase 2 Adopted Design: Quarterly &plusmn;10% QoQ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Detection Rule</strong></td>
+                <td>Monthly <em>Z-Score &gt; 2.0</em> combined with materiality &ge;5% of branch Opex.</td>
+                <td>4-quarter trend across <strong>17 expense categories</strong> (excl. Bank Charges) with <strong>▲/▼ &plusmn;10% QoQ</strong> indicators.</td>
+              </tr>
+              <tr>
+                <td><strong>Analytical Insight</strong></td>
+                <td>Proved why simple mean-based thresholds misfire on stable fixed costs vs seasonal billing spikes.</td>
+                <td>Grouped noisy monthly fluctuations into decision-ready quarterly movements aligned with budget reviews.</td>
+              </tr>
+              <tr>
+                <td><strong>Stakeholder Adoption</strong></td>
+                <td>Harder for non-technical branch heads to interpret and defend in operational reviews.</td>
+                <td>Immediately intuitive for Branch Managers and expanded directly to <strong>Business Heads</strong> with concise narrative analysis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose-block">
+          <h2>Illustrative Output Structure (Synthetic Branch Snapshot)</h2>
+          <p>
+            Automated via <strong>Google Sheets and Google Apps Script</strong>, each report highlights material quarterly shifts alongside brief operational drivers:
+          </p>
+          <table class="data-table" aria-label="Synthetic quarterly Opex report sample">
+            <thead>
+              <tr>
+                <th>Expense Category (Illustrative)</th>
+                <th>Prior Quarter</th>
+                <th>Current Quarter</th>
+                <th>QoQ Variance</th>
+                <th>Flag (&plusmn;10% Rule)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Facility &amp; Utility Maintenance</td>
+                <td>IDR 42.0M</td>
+                <td>IDR 51.2M</td>
+                <td>+21.9%</td>
+                <td><span class="badge-inline badge-warn">▲ Review Driver</span></td>
+              </tr>
+              <tr>
+                <td>Office Supplies &amp; Printing</td>
+                <td>IDR 18.5M</td>
+                <td>IDR 18.1M</td>
+                <td>-2.2%</td>
+                <td><span class="badge-inline badge-ok">Within Band</span></td>
+              </tr>
+              <tr>
+                <td>Courier &amp; Document Dispatch</td>
+                <td>IDR 14.0M</td>
+                <td>IDR 11.9M</td>
+                <td>-15.0%</td>
+                <td><span class="badge-inline badge-ok">▼ Cost Saving</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="caption-note">Synthetic figures shown for layout illustration only. Production reporting covers 17 non-bank-charge Opex categories across 21 branches.</p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Verified Impact</h2>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>21 Branches</strong>
+              <span>Standardized across 17 Opex categories</span>
+            </div>
+            <div class="kpi-box">
+              <strong>IDR 1.64B</strong>
+              <span>Q3 2026 baseline captured (+19.5% QoQ)</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Jan 2027 Live</strong>
+              <span>Expanded distribution to Business Heads</span>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            The redesigned framework closed the internal audit finding by replacing raw data dumps with structured quarterly intelligence—capturing the Q3 2026 network baseline of <strong>IDR 1.64 billion (+19.5% QoQ)</strong> and elevating visibility from branch operations to Business Heads starting <strong>January 2027</strong>.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">Opex Variance Analysis</span>
+            <span class="pill">Anomaly Detection (Z-Score vs QoQ)</span>
+            <span class="pill">Management Reporting</span>
+            <span class="pill">Google Sheets</span>
+            <span class="pill">Google Apps Script</span>
+            <span class="pill">Internal Audit Alignment (SKAI)</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="04-data-quality-cleanup.html" class="btn btn-secondary">&larr; Prev: Data Quality Cleanup</a>
+          <a href="../index.html#archive" class="btn btn-primary">Explore Archive &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
