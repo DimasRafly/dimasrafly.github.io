@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Source Service Quality Reporting Pipeline — Dimas Rafly</title>
+  <meta name="description" content="Unifying three fragmented branch evaluation sources into a one-click cloud Python pipeline—cutting monthly recap time across 21 branches from 2–5 days to 10–15 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+    .kpi-box span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#archive" class="back-link">&larr; Back to More Work &amp; Archive</a>
+        <div class="case-meta">
+          <span class="case-number">PROJECT 07</span>
+          <span class="case-tag tag-accent">AI & Automation • Data Pipeline</span>
+        </div>
+        <h1 class="case-detail-title">Multi-Source Service Quality Reporting Pipeline</h1>
+        <p class="case-lead">Unifying three fragmented branch evaluation sources into a one-click cloud Python pipeline—cutting monthly recap time across 21 branches from 2–5 days to 10–15 minutes.</p>
+
+        <div class="exec-strip" aria-label="Project executive summary">
+          <div class="exec-item"><span>Role</span><strong>Operational Data Analyst</strong></div>
+          <div class="exec-item"><span>Coverage</span><strong>21 Branches • 3 Data Streams</strong></div>
+          <div class="exec-item"><span>Timeline</span><strong>Dec 2026 – Present</strong></div>
+          <div class="exec-item"><span>Cycle Time</span><strong>2–5 Working Days → 10–15 Min</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="prose-block">
+          <h2>Problem &amp; Operational Bottleneck</h2>
+          <p>
+            Monthly Service Quality evaluations across 21 branches relied on fragmented, unstructured inputs: public Google Review ratings per branch, dedicated Service Quality unit folders, frontliner assessment forms, and internal branch infrastructure checklists. Consolidating and scoring these files manually took <strong>2&ndash;5 working days (HK)</strong> every month.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Cloud Pipeline &amp; Non-Technical Handover Design</h2>
+          <ul>
+            <li><strong>Multi-Source Python Pipeline (Google Colab):</strong> Built a centralized processing notebook integrating three distinct input streams—structured branch review extracts (collected via compliant DOM inspection due to IT restrictions on third-party scraping tools), Service Quality unit datasets, and internal branch operations assessments.</li>
+            <li><strong>Dynamic Intake Form Replacement:</strong> Previously built a custom <strong>Google Apps Script</strong> evaluation form to replace sluggish legacy Google Forms during branch scoring.</li>
+            <li><strong>Dual-Layer Documentation:</strong> Authored both <strong>technical documentation</strong> (for developer continuity/backup) and a <strong>non-technical operational guide (<em>juknis</em>)</strong> so the monitoring PIC simply pastes monthly file links and clicks <em>Run All</em>.</li>
+          </ul>
+        </div>
+
+        <div class="prose-block">
+          <h2>Verified Impact</h2>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>10&ndash;15 min</strong>
+              <span>Monthly processing runtime (down from 2&ndash;5 days)</span>
+            </div>
+            <div class="kpi-box">
+              <strong>3 Sources</strong>
+              <span>Unified into a single automated KPI scoring flow</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Self-Service</strong>
+              <span>Operated directly by non-technical monitoring PIC</span>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            Active since December 2026 across all <strong>21 branches</strong>, the pipeline compressed monthly recap effort from multiple working days to <strong>10&ndash;15 minutes</strong> while removing single-analyst dependency through complete handover documentation.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">Python</span>
+            <span class="pill">Google Colab</span>
+            <span class="pill">Multi-Source Data Integration</span>
+            <span class="pill">Google Apps Script</span>
+            <span class="pill">Process Automation</span>
+            <span class="pill">Technical &amp; User Documentation</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="06-ai-sop-knowledge-base.html" class="btn btn-secondary">&larr; Prev: AI SOP Knowledge Base</a>
+          <a href="08-compliance-alerts.html" class="btn btn-primary">Next: Automated Compliance Alerts &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

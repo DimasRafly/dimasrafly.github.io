@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Documentation & Master Query Consolidation — Dimas Rafly</title>
+  <meta name="description" content="Mapping undocumented operational tables and consolidating dozens of compliance checks into 4 master SQL queries—enabling seamless 1-day operational handover." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+    .kpi-box span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#archive" class="back-link">&larr; Back to More Work &amp; Archive</a>
+        <div class="case-meta">
+          <span class="case-number">PROJECT 11</span>
+          <span class="case-tag tag-accent">Data & Governance • Business Continuity</span>
+        </div>
+        <h1 class="case-detail-title">Database Documentation & Master Query Consolidation</h1>
+        <p class="case-lead">Mapping undocumented operational tables and consolidating dozens of compliance checks into 4 master SQL queries—enabling seamless 1-day operational handover.</p>
+
+        <div class="exec-strip" aria-label="Project executive summary">
+          <div class="exec-item"><span>Role</span><strong>Operational Data Analyst</strong></div>
+          <div class="exec-item"><span>Schema Scope</span><strong>~10–20 Core Tables Documented</strong></div>
+          <div class="exec-item"><span>SQL Refactoring</span><strong>Dozens of Scripts → 4 Master Queries</strong></div>
+          <div class="exec-item"><span>Continuity Impact</span><strong>1-Day Independent PIC Handover</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="prose-block">
+          <h2>Problem &amp; Key-Person Continuity Risk</h2>
+          <p>
+            Routine regulatory compliance and operational anomaly monitoring (spanning OJK, LPS, BI, and SLIK reporting rules) relied on dozens of separate, single-purpose SQL scripts—covering unlinked ATM cards on closed accounts, pending KCTT uploads, active e-banking linked to inactive profiles, identity/tax ID formatting, maternal name fields, foreign/domestic legal documents, and Beneficial Owner (BO) completeness.
+          </p>
+          <p>
+            Because no official database data dictionary from IT was available for internal operations sharing, institutional knowledge sat with a single analyst—creating severe handover friction during leave or peak audit periods.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Self-Initiated Mapping &amp; Master Query Consolidation</h2>
+          <ul>
+            <li><strong>Independent Schema Documentation:</strong> Mapped approximately <strong>10&ndash;20 core operational tables</strong>—documenting table relationships, field definitions, status codes, and safe usage guidelines in an internal reference guide (kept strictly internal; no schema names are published here).</li>
+            <li><strong>Consolidation into 4 Master Queries:</strong> Refactored and grouped dozens of fragmented per-case SQL scripts into <strong>4 structured master monitoring queries</strong> covering the full suite of customer and account compliance checks, complete with step-by-step execution instructions.</li>
+          </ul>
+        </div>
+
+        <div class="prose-block">
+          <h2>Verified Impact</h2>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>4 Master Queries</strong>
+              <span>Consolidated from dozens of fragmented SQL scripts</span>
+            </div>
+            <div class="kpi-box">
+              <strong>~10&ndash;20 Tables</strong>
+              <span>Independently mapped with relations &amp; usage guides</span>
+            </div>
+            <div class="kpi-box">
+              <strong>1-Day Handover</strong>
+              <span>Alternate PIC pulls data &amp; follows up independently</span>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            Standardizing both the documentation and SQL logic eliminated single-person dependency: during planned leave, handover to an alternate PIC now requires <strong>just 1 day</strong>, enabling colleagues to run extractions and coordinate branch follow-ups end-to-end without disruption.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">SQL Optimization</span>
+            <span class="pill">Data Dictionary &amp; Schema Mapping</span>
+            <span class="pill">Regulatory Data Monitoring</span>
+            <span class="pill">Business Continuity</span>
+            <span class="pill">Knowledge Transfer</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="10-cash-reversal-monitoring.html" class="btn btn-secondary">&larr; Prev: Cash & Reversal Monitoring</a>
+          <a href="12-atm-24h-feasibility.html" class="btn btn-primary">Next: 24/7 ATM Feasibility &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

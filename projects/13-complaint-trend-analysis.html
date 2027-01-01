@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Year Customer Complaint Trend & Root-Cause Analysis — Dimas Rafly</title>
+  <meta name="description" content="Unlocking 24 months of complaint data via independent SQL exploration for the President Director—isolating a 3-month mobile banking revamp surge and proving recovery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 16px 0 6px;
+    }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-teal);
+      letter-spacing: -0.02em;
+    }
+    .kpi-box span {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-muted { background: #f1f5f9; color: #475569; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#archive" class="back-link">&larr; Back to More Work &amp; Archive</a>
+        <div class="case-meta">
+          <span class="case-number">PROJECT 13</span>
+          <span class="case-tag tag-accent">Business Analytics • Executive Advisory</span>
+        </div>
+        <h1 class="case-detail-title">Two-Year Customer Complaint Trend & Root-Cause Analysis</h1>
+        <p class="case-lead">Unlocking 24 months of complaint data via independent SQL exploration for the President Director—isolating a 3-month mobile banking revamp surge and proving recovery.</p>
+
+        <div class="exec-strip" aria-label="Project executive summary">
+          <div class="exec-item"><span>Sponsor</span><strong>President Director (BoM / BoD Forum)</strong></div>
+          <div class="exec-item"><span>Data Horizon</span><strong>2 Full Years (Unlocked vs 1-Yr IT Extract)</strong></div>
+          <div class="exec-item"><span>Key Anomaly</span><strong>Mar–May 2026 Mobile Revamp Spike</strong></div>
+          <div class="exec-item"><span>Resolution Proof</span><strong>Normalized Trend Verified in Jun 2026</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <div class="prose-block">
+          <h2>Problem &amp; Executive Request</h2>
+          <p>
+            Ahead of a Board of Management / Board of Directors (BoM/BoD) review, the President Director requested a <strong>full two-year breakdown of customer complaint handling trends</strong> and SLA breaches. However, standard IT extracts only supplied the most recent one-year window—leaving leadership blind to year-over-year baseline behavior.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Independent Database Exploration &amp; Anomaly Isolation</h2>
+          <ul>
+            <li><strong>Self-Service Historical SQL Extraction:</strong> Independently explored database table naming conventions, column contents, and status code mappings to construct and validate a custom SQL query retrieving the complete <strong>24-month historical dataset</strong>.</li>
+            <li><strong>Time-Series &amp; Over-SLA Breakdown:</strong> Segmented monthly complaint volumes, issue categories, and over-SLA resolution cases across the two-year horizon to separate structural operational trends from one-off shocks.</li>
+          </ul>
+        </div>
+
+        <div class="prose-block">
+          <h2>Verified Findings &amp; Executive Clarity</h2>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <strong>24 Months</strong>
+              <span>Full historical dataset unlocked via self-service SQL</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Mar&ndash;May 2026</strong>
+              <span>3-month &ldquo;black swan&rdquo; surge isolated to app revamp</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Jun 2026</strong>
+              <span>Verified post-fix normalization presented to BoD/BoM</span>
+            </div>
+          </div>
+          <p style="margin-top:14px;">
+            Unlocking the second year of baseline data proved that elevated 2026 complaint totals were driven by a temporary <strong>three-month anomaly surge (March&ndash;May 2026)</strong> coinciding with a major mobile banking revamp—and verified that monthly complaint volumes returned to normal historical levels in <strong>June 2026</strong> once technical stabilization completed in May.
+          </p>
+        </div>
+
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">Self-Service SQL</span>
+            <span class="pill">Database Reverse-Engineering</span>
+            <span class="pill">Time-Series Anomaly Analysis</span>
+            <span class="pill">SLA Performance Analytics</span>
+            <span class="pill">BoD / BoM Executive Reporting</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="12-atm-24h-feasibility.html" class="btn btn-secondary">&larr; Prev: 24/7 ATM Feasibility</a>
+          <a href="14-sales-call-analysis.html" class="btn btn-primary">Next: Frontliner Sales Analysis &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
