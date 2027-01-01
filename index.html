@@ -3,33 +3,281 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dimas Rafly — Portfolio</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 640px;
-      margin: 18vh auto 0;
-      padding: 0 24px;
-      color: #111827;
-      background: #f9fafb;
-      line-height: 1.6;
-    }
-    h1 { margin-bottom: 6px; font-size: 2rem; }
-    p { margin-top: 0; color: #4b5563; }
-    .badge {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 4px 10px;
-      font-size: 0.85rem;
-      color: #065f46;
-      background: #d1fae5;
-      border-radius: 999px;
-    }
-  </style>
+  <title>Dimas Rafly — Operational Data Analyst &amp; AI Project Specialist</title>
+  <meta name="description" content="Portfolio of Dimas Rafly — Operational Data Analyst &amp; AI Project Specialist specializing in banking operations, data governance, and practical AI workflow automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Dimas Rafly</h1>
-  <p>Operational Data Analyst &amp; AI Project Specialist</p>
-  <span class="badge">GitHub Pages is live</span>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#case-studies">Case Studies</a>
+        <a href="#archive">Archive</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+        <!-- Uncomment when CV PDF is ready:
+        <a href="assets/cv-dimas-rafly.pdf" class="nav-cta" target="_blank" rel="noopener">CV (PDF)</a>
+        -->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Banking Operations &bull; 21 Branches &bull; ~2 Years Experience</p>
+        <h1 class="hero-title">Turning complex banking operations into reliable data and smarter workflows.</h1>
+        <p class="hero-subtitle">
+          <strong>Operational Data Analyst &amp; AI Project Specialist</strong> focused on process efficiency, audit-ready data quality, and practical human-in-the-loop automation.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#case-studies" class="btn btn-primary">Explore Case Studies</a>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+          <a href="mailto:dimasrafly17@gmail.com" class="btn btn-ghost">dimasrafly17@gmail.com</a>
+          <!-- Uncomment when CV PDF is uploaded:
+          <a href="assets/cv-dimas-rafly.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download CV</a>
+          -->
+        </div>
+
+        <!-- 4 Highlight Metrics -->
+        <div class="metrics-grid" aria-label="Key career impact metrics">
+          <div class="metric-card">
+            <span class="metric-value">~110K</span>
+            <span class="metric-label">Historical data issues closed for audit</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">&lt; 5 min</span>
+            <span class="metric-label">Monthly vendor billing check (down from days)</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">&gt; 90%</span>
+            <span class="metric-label">Verified branch operational utilization</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">0 errors</span>
+            <span class="metric-label">Across 200+ automated operational documents/yr</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Case Studies -->
+    <section id="case-studies" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Case Studies</h2>
+          <p class="section-desc">Selected initiatives balancing business adoption, operational control, and measurable time savings.</p>
+        </div>
+
+        <!-- Flagship Card -->
+        <a href="projects/01-ai-workflow-automation.html" class="case-card case-card-flagship">
+          <div class="case-meta">
+            <span class="case-number">01</span>
+            <span class="case-tag tag-accent">Flagship &bull; AI &amp; Automation</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3 class="case-title">AI Workflow Automation</h3>
+              <p class="case-summary">Streamlining repetitive branch requests, document generation, and compliance tracking under human supervision—eliminating manual errors and next-day turnaround delays.</p>
+            </div>
+            <span class="case-link">Read Case Study &rarr;</span>
+          </div>
+        </a>
+
+        <!-- 2x2 Grid for Cases 02 - 05 -->
+        <div class="cases-grid">
+          <a href="projects/02-vendor-billing-recon.html" class="case-card">
+            <div class="case-meta">
+              <span class="case-number">02</span>
+              <span class="case-tag">Process Optimization</span>
+            </div>
+            <h3 class="case-title">Vendor Billing Reconciliation</h3>
+            <p class="case-summary">Cutting monthly high-volume billing verification from several working days down to under five minutes while accelerating payment turnaround.</p>
+            <span class="case-link">Read Case Study &rarr;</span>
+          </a>
+
+          <a href="projects/03-branch-productivity.html" class="case-card">
+            <div class="case-meta">
+              <span class="case-number">03</span>
+              <span class="case-tag">Executive Analytics</span>
+            </div>
+            <h3 class="case-title">Branch Productivity Framework</h3>
+            <p class="case-summary">Designing an objective capacity model across 21 branches to measure true operational utilization for recurring executive review.</p>
+            <span class="case-link">Read Case Study &rarr;</span>
+          </a>
+
+          <a href="projects/04-data-quality-cleanup.html" class="case-card">
+            <div class="case-meta">
+              <span class="case-number">04</span>
+              <span class="case-tag">Data Governance</span>
+            </div>
+            <h3 class="case-title">Bankwide Data Quality Cleanup</h3>
+            <p class="case-summary">Leading end-to-end customer record remediation across branches and compliance teams to achieve full regulatory audit closure on schedule.</p>
+            <span class="case-link">Read Case Study &rarr;</span>
+          </a>
+
+          <a href="projects/05-operating-cost-review.html" class="case-card">
+            <div class="case-meta">
+              <span class="case-number">05</span>
+              <span class="case-tag">Management Reporting</span>
+            </div>
+            <h3 class="case-title">Operating Cost Reporting Redesign</h3>
+            <p class="case-summary">Transforming raw expense spreadsheets into practical, high-adoption quarterly insights for branch managers and business heads.</p>
+            <span class="case-link">Read Case Study &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- More Work & Archive (Title-Only Links to Full Detail Pages) -->
+    <section id="archive" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">More Work &amp; Archive</h2>
+          <p class="section-desc">Click any project title to read the full context, methodology, and verified outcomes.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter archive projects">
+          <button class="filter-btn active" data-filter="all" type="button">All (10)</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI &amp; Automation</button>
+          <button class="filter-btn" data-filter="governance" type="button">Data &amp; Governance</button>
+          <button class="filter-btn" data-filter="analytics" type="button">Business Analytics</button>
+        </div>
+
+        <ul class="archive-list" id="archive-list">
+          <li class="archive-item" data-category="ai">
+            <a href="projects/06-ai-sop-knowledge-base.html" class="archive-link">
+              <span class="archive-title">AI-Powered SOP Knowledge Base</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="ai">
+            <a href="projects/07-service-quality-pipeline.html" class="archive-link">
+              <span class="archive-title">Multi-Source Service Quality Reporting</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="ai">
+            <a href="projects/08-compliance-alerts.html" class="archive-link">
+              <span class="archive-title">Automated Compliance &amp; Renewal Alerts</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="governance">
+            <a href="projects/09-realtime-branch-migration.html" class="archive-link">
+              <span class="archive-title">Real-Time Branch Reporting Migration</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="governance">
+            <a href="projects/10-cash-reversal-monitoring.html" class="archive-link">
+              <span class="archive-title">Cash Allocation &amp; Reversal Monitoring</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="governance">
+            <a href="projects/11-db-docs-master-queries.html" class="archive-link">
+              <span class="archive-title">Database Documentation &amp; Query Consolidation</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="analytics">
+            <a href="projects/12-atm-24h-feasibility.html" class="archive-link">
+              <span class="archive-title">24/7 ATM Feasibility Assessment</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="analytics">
+            <a href="projects/13-complaint-trend-analysis.html" class="archive-link">
+              <span class="archive-title">Two-Year Complaint Trend Analysis</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="analytics">
+            <a href="projects/14-sales-call-analysis.html" class="archive-link">
+              <span class="archive-title">Frontliner Sales Performance Analysis</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="archive-item" data-category="governance">
+            <a href="projects/15-internal-sql-excel-training.html" class="archive-link">
+              <span class="archive-title">Internal Data &amp; Spreadsheet Training</span>
+              <span class="archive-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How I Work & Core Capabilities -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <h2 class="section-title">How I Work</h2>
+          <ul class="principles-list">
+            <li>
+              <strong>Governance-first execution.</strong>
+              <span>Every pipeline, report, or cleanup starts with clear risk boundaries, audit traceability, and operational continuity.</span>
+            </li>
+            <li>
+              <strong>Human-in-the-loop automation.</strong>
+              <span>AI handles repetitive extraction and drafting, while strict guardrails and approval gates keep critical decisions in human hands.</span>
+            </li>
+            <li>
+              <strong>Built for real adoption.</strong>
+              <span>An analytical model only creates value if branch teams and executives can act on it—clarity and handover documentation come standard.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="section-title">Core Capabilities</h2>
+          <p class="capabilities-intro">Tools and domains applied across 21 banking branches and head-office functions:</p>
+          <div class="pill-group">
+            <span class="pill">SQL</span>
+            <span class="pill">Python</span>
+            <span class="pill">Google Apps Script</span>
+            <span class="pill">AI Workflow Design</span>
+            <span class="pill">Google Workspace Studio</span>
+            <span class="pill">AppSheet</span>
+            <span class="pill">Google Sheets &amp; Excel</span>
+            <span class="pill">Data Governance &amp; Remediation</span>
+            <span class="pill">Operational KPI Modeling</span>
+            <span class="pill">Regulatory &amp; Audit Readiness</span>
+            <span class="pill">Executive Reporting</span>
+            <span class="pill">Technical &amp; User Documentation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
