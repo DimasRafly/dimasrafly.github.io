@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branch Ops Portal — Dimas Rafly</title>
+  <meta name="description" content="Active working prototype replacing fragmented multi-branch compliance spreadsheets with a centralized Google Apps Script web portal enforcing Maker-Checker dual control." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .diagram-wrap {
+      margin: 18px 0 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+    .caption-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d97706;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .decision-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+    .decision-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+    .decision-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .badge-inline {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-ok { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; }
+    .badge-warn { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .badge-info { background: #eff6ff; color: #1e3a5f; border: 1px solid #bfdbfe; }
+    .badge-muted { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+    /* Interactive Portal Mockup Styles */
+    .portal-shell {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      margin-top: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .portal-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .portal-identity {
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    .portal-identity strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+    .portal-identity span {
+      color: #cbd5e1;
+      font-size: 0.78rem;
+    }
+    .role-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .role-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .role-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .role-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #ffffff;
+    }
+    .notif-badge {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .portal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 10px 18px 0;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .portal-tab {
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .portal-tab.active {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+      margin-bottom: -1px;
+    }
+    .portal-tab.locked {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .portal-body {
+      padding: 18px;
+    }
+    .role-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    .mini-btn:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+    .mini-btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+    .mini-btn-primary:hover {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+    .mini-btn-ok {
+      background: var(--accent-teal);
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+    .mini-btn-ok:hover {
+      background: #0d5f58;
+      color: #ffffff;
+    }
+    .mini-btn-danger {
+      background: #ffffff;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .mini-btn-danger:hover {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    .mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .inline-input {
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      width: 150px;
+      margin-right: 6px;
+    }
+    .schema-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    .audit-panel {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .audit-panel h3 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .audit-log-box {
+      max-height: 170px;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.77rem;
+      line-height: 1.55;
+    }
+    .audit-entry {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .audit-entry:last-child {
+      border-bottom: none;
+    }
+    .audit-action {
+      color: #5eead4;
+      font-weight: 700;
+    }
+    .audit-time {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">Dimas Rafly</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#case-studies">Case Studies</a>
+        <a href="../index.html#archive">Archive</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PROJECT SNAPSHOT -->
+    <section class="case-hero">
+      <div class="container">
+        <a href="../index.html#archive" class="back-link">&larr; Back to More Work &amp; Archive</a>
+        <div class="case-meta">
+          <span class="case-number">PROJECT 16</span>
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>In Development &bull; Working Prototype</span>
+        </div>
+        <h1 class="case-detail-title">Branch Ops Portal</h1>
+        <p class="case-lead">
+          Replacing fragmented multi-branch compliance spreadsheets with a centralized Google Apps Script web portal that enforces Maker&ndash;Checker dual control, role-based visibility, and full audit logging across 21 branches.
+        </p>
+
+        <div class="exec-strip" aria-label="Project Snapshot">
+          <div class="exec-item"><span>Role</span><strong>Operational Data Analyst &amp; Prototype Builder</strong></div>
+          <div class="exec-item"><span>Status</span><strong>Active Build / Working Prototype (Started Dec 2026)</strong></div>
+          <div class="exec-item"><span>Tech Stack</span><strong>Google Apps Script (HtmlService) &bull; Dual Google Sheets</strong></div>
+          <div class="exec-item"><span>Problem Focus</span><strong>Dual Control, RBAC &amp; Multi-Branch Consolidation</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-content">
+      <div class="container">
+        <!-- 2. THE GOVERNANCE PROBLEM -->
+        <div class="prose-block">
+          <h2>The Governance Problem</h2>
+          <p>
+            Across a 21-branch retail banking network, routine compliance and operational tracking—covering <strong>TBO (To-Be-Obtained) documents</strong>, <strong>Data Quality (DQ)</strong>, <strong>Branch Productivity (PROD)</strong>, <strong>BDAS</strong>, <strong>Surprise Checks</strong>, <strong>Regular Monitoring</strong>, <strong>Transaction &amp; Account</strong>, and <strong>Branch Activity</strong>—previously ran on separate per-branch Google Sheets stitched together via <code>IMPORTRANGE</code>.
+          </p>
+          <p>
+            While automated email alerts already reminded branches of approaching TBO due dates, the raw spreadsheet interface exposed three structural governance gaps:
+          </p>
+          <ul>
+            <li><strong>No True Dual Control (Maker&ndash;Checker Gap):</strong> On TBO monitoring sheets, branch operational staff (Maker) could change a dropdown directly from <code>Not Yet</code> &rarr; <code>On Progress</code> &rarr; <code>Done</code> unilaterally, creating an internal control risk where items appeared closed without managerial verification.</li>
+            <li><strong>Weak Visibility Boundaries:</strong> Shared spreadsheets struggled to cleanly separate staff-private productivity entries, shared branch queues, and manager-only assurance items within a single interface.</li>
+            <li><strong>Fragile Links &amp; Missing Action-Level Auditability:</strong> Cross-sheet <code>IMPORTRANGE</code> chains were brittle under structural edits, and spreadsheet cell history could not provide structured, queryable audit trails per user role, approval decision, or cross-branch backup assignment.</li>
+          </ul>
+        </div>
+
+        <!-- 3. ARCHITECTURE & WORKFLOW DIAGRAM -->
+        <div class="prose-block">
+          <h2>Architecture &amp; Dual-Control Workflow</h2>
+          <p>
+            The prototype decouples user interaction, system configuration, and operational data while keeping legacy branch spreadsheets intact as a <strong>cold fallback</strong> during phased rollout:
+          </p>
+
+          <div class="diagram-wrap" role="img" aria-label="Branch Ops Portal Dual-Control Workflow and Dual-Spreadsheet System Architecture Diagram">
+            <svg viewBox="0 0 880 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="min-width:680px;font-family:'Inter',sans-serif;">
+              <!-- Row 1 Label -->
+              <text x="14" y="22" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="0.06em">A. MAKER–CHECKER DUAL CONTROL WORKFLOW (EXAMPLE: TBO / DQ)</text>
+
+              <!-- Maker -->
+              <rect x="14" y="36" width="175" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="101" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Maker (BSO / Frontliner)</text>
+              <text x="101" y="79" text-anchor="middle" font-size="10.5" fill="#475569">Not Yet &rarr; On Progress</text>
+              <text x="101" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#b45309">&ldquo;Done&rdquo; locked in UI</text>
+
+              <!-- Arrow -->
+              <line x1="189" y1="75" x2="225" y2="75" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="225,70 235,75 225,80" fill="#1e3a5f"/>
+
+              <!-- Pending Approval -->
+              <rect x="237" y="36" width="175" height="78" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+              <text x="324" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Pending Approval</text>
+              <text x="324" y="79" text-anchor="middle" font-size="10.5" fill="#78350f">In-App UI Badge Alert</text>
+              <text x="324" y="96" text-anchor="middle" font-size="10" fill="#92400e">(Zero email spam)</text>
+
+              <!-- Arrow -->
+              <line x1="412" y1="75" x2="448" y2="75" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="448,70 458,75 448,80" fill="#1e3a5f"/>
+
+              <!-- Checker -->
+              <rect x="460" y="36" width="185" height="78" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="552" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">Checker (BSM / Manager)</text>
+              <text x="552" y="79" text-anchor="middle" font-size="10.5" fill="#334155">Single or Bulk Review</text>
+              <text x="552" y="96" text-anchor="middle" font-size="10" fill="#1e3a5f">Approve or Reject + Remark</text>
+
+              <!-- Approve Arrow -->
+              <line x1="645" y1="60" x2="682" y2="60" stroke="#0f766e" stroke-width="1.8"/>
+              <polygon points="682,55 692,60 682,65" fill="#0f766e"/>
+
+              <!-- Done Box -->
+              <rect x="694" y="36" width="170" height="44" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+              <text x="779" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Approved &rarr; Done</text>
+              <text x="779" y="71" text-anchor="middle" font-size="10" fill="#334155">Logged in AuditLog</text>
+
+              <!-- Reject Box -->
+              <line x1="645" y1="95" x2="682" y2="95" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <polygon points="682,90 692,95 682,100" fill="#dc2626"/>
+              <rect x="694" y="86" width="170" height="34" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+              <text x="779" y="107" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b91c1c">Rejected &rarr; On Progress + Note</text>
+
+              <!-- Divider -->
+              <line x1="14" y1="142" x2="864" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+
+              <!-- Row 2 Label -->
+              <text x="14" y="166" font-size="11" font-weight="700" fill="#1e3a5f" letter-spacing="0.06em">B. ZERO-INFRASTRUCTURE DUAL-LAYER ARCHITECTURE (APPS SCRIPT + GOOGLE SHEETS)</text>
+
+              <!-- Frontend -->
+              <rect x="14" y="182" width="215" height="108" rx="8" fill="#1e3a5f"/>
+              <text x="121" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Apps Script Web App</text>
+              <text x="121" y="227" text-anchor="middle" font-size="10.5" fill="#cbd5e1">HtmlService UI &amp; Routing</text>
+              <text x="121" y="246" text-anchor="middle" font-size="10" fill="#99f6e4">Auto Workspace Email Auth</text>
+              <text x="121" y="263" text-anchor="middle" font-size="10" fill="#e2e8f0">Dynamic Navbar (ModuleRegistry)</text>
+              <text x="121" y="279" text-anchor="middle" font-size="10" fill="#e2e8f0">RBAC: KP / BSM / BSO</text>
+
+              <!-- Connector to Backend -->
+              <line x1="229" y1="214" x2="275" y2="214" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="275,209 285,214 275,219" fill="#1e3a5f"/>
+              <line x1="229" y1="260" x2="275" y2="260" stroke="#1e3a5f" stroke-width="1.8"/>
+              <polygon points="275,255 285,260 275,265" fill="#1e3a5f"/>
+
+              <!-- PortalConfig -->
+              <rect x="287" y="182" width="270" height="50" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+              <text x="301" y="203" font-size="11.5" font-weight="700" fill="#1e3a5f">PortalConfig (Bound Sheet)</text>
+              <text x="301" y="220" font-size="10" fill="#475569">UserRegistry &bull; ModuleRegistry &bull; AuditLog &bull; DataRequests</text>
+
+              <!-- PortalData -->
+              <rect x="287" y="240" width="270" height="50" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+              <text x="301" y="261" font-size="11.5" font-weight="700" fill="#0f766e">PortalData (Linked via Script Properties)</text>
+              <text x="301" y="278" font-size="10" fill="#475569">MOD_TBO &bull; MOD_DQ &bull; MOD_PROD &bull; Dynamic Tabs</text>
+
+              <!-- Connector to Side Services -->
+              <line x1="557" y1="207" x2="598" y2="207" stroke="#0f766e" stroke-width="1.6"/>
+              <polygon points="598,202 608,207 598,212" fill="#0f766e"/>
+              <line x1="557" y1="265" x2="598" y2="265" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <polygon points="598,260 608,265 598,270" fill="#64748b"/>
+
+              <!-- Due Date Alerts -->
+              <rect x="610" y="182" width="254" height="50" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+              <text x="624" y="203" font-size="11.5" font-weight="700" fill="#0f766e">Automated Due-Date Alerts</text>
+              <text x="624" y="220" font-size="10" fill="#334155">Scheduled email triggers for aging TBO items</text>
+
+              <!-- Cold Fallback -->
+              <rect x="610" y="240" width="254" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="624" y="261" font-size="11.5" font-weight="700" fill="#475569">Legacy 21 Branch Sheets</text>
+              <text x="624" y="278" font-size="10" fill="#64748b">Retained as-is as Cold Fallback (Continuity)</text>
+            </svg>
+            <p class="caption-note">Architectural blueprint of the working prototype: daily approvals use in-app badges to prevent email fatigue, while due-date escalations trigger scheduled email reminders.</p>
+          </div>
+        </div>
+
+        <!-- 4. KEY DESIGN DECISIONS -->
+        <div class="prose-block">
+          <h2>Key Design Decisions</h2>
+          <p>
+            Building an internal governance tool inside a regulated bank requires balancing technical elegance with corporate IT reality, auditability, and operational continuity:
+          </p>
+
+          <div class="decision-grid">
+            <div class="decision-card">
+              <h3>1. Zero-Infrastructure Corporate Stack</h3>
+              <p>
+                Using <strong>Google Apps Script (HtmlService) + Google Sheets</strong> avoids external hosting procurement, server maintenance, and lengthy security onboarding. Deployed inside Google Workspace (<code>USER_DEPLOYING</code> + <code>DOMAIN</code> access), user identity is detected automatically via corporate email with no separate login passwords to manage.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>2. Dual-Spreadsheet Separation</h3>
+              <p>
+                Separating <code>PortalConfig</code> (users, module definitions, audit logs, data request tickets) from <code>PortalData</code> (referenced via Script Properties) isolates system metadata from operational transaction volume—making backups, schema maintenance, and troubleshooting cleaner.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>3. Parameterized No-Code Module Engine</h3>
+              <p>
+                Instead of hardcoding each audit tracker, a <strong>Visual Column Builder</strong> lets Head Office admins define or edit module schemas (<code>text</code>, <code>number</code>, <code>date</code>, <code>select</code>) straight from the UI—auto-generating navigation menus and syncing new column headers to <code>PortalData</code> without breaking historical rows.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>4. Three-Tier Visibility &amp; Safe RBAC</h3>
+              <p>
+                Modules enforce granular visibility rules: <code>OWN_USER</code> (e.g., individual Branch Productivity), <code>BRANCH_SHARED</code> (TBO &amp; DQ queues), and <code>BSM_ONLY</code> (manager-level checks). Cross-branch backup coverage is updated centrally with full audit logging, plus safeguards preventing admins from accidentally disabling or deleting their own account.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>5. Head-Office Bulk Productivity Tools</h3>
+              <p>
+                To prevent head-office bottlenecks across 21 branches, the prototype includes a <strong>multi-column match bulk updater</strong> (&ge;2 reference keys supporting Excel/Sheets paste without manual row IDs), branch-targeted <strong>Data Request tickets</strong>, and multi-filter executive summaries with CSV export.
+              </p>
+            </div>
+            <div class="decision-card">
+              <h3>6. Cold Fallback Continuity</h3>
+              <p>
+                Legacy per-branch spreadsheets are intentionally preserved as-is as a <strong>cold fallback</strong>, ensuring branch monitoring can continue without disruption if the web app ever requires maintenance during prototype stabilization.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. INTERACTIVE WORKING PROTOTYPE (100% DUMMY DATA) -->
+        <div class="interactive-box" id="portal-demo-section">
+          <h2>Interactive Prototype Mockup (100% Synthetic Dummy Data)</h2>
+          <p>
+            Switch between all three roles below to test how the portal enforces <strong>Maker&ndash;Checker dual control</strong> on TBO items, dynamically restricts <strong><code>BSM_ONLY</code> / <code>OWN_USER</code> visibility</strong>, supports <strong>No-Code module schema editing</strong>, and records every mutation in the live <strong>Audit Trail</strong>.
+          </p>
+
+          <div class="portal-shell" aria-label="Interactive Branch Ops Portal Prototype">
+            <!-- Top Bar & Role Switcher -->
+            <div class="portal-topbar">
+              <div class="portal-identity">
+                <strong id="demo-user-name">BSO-01 &bull; Maker (Frontliner)</strong>
+                <span id="demo-user-meta">bso.01@corp-demo.internal &bull; Active Branch: BR-01 Metro</span>
+              </div>
+              <div class="role-switcher" role="group" aria-label="Switch active portal role">
+                <button type="button" class="role-btn active" data-role="BSO">Maker (BSO)</button>
+                <button type="button" class="role-btn" data-role="BSM">
+                  Checker (BSM) <span class="notif-badge" id="bsm-badge">1</span>
+                </button>
+                <button type="button" class="role-btn" data-role="KP">Head Office (KP)</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Module Tabs -->
+            <div class="portal-tabs" id="portal-tabs" role="tablist">
+              <button type="button" class="portal-tab active" data-tab="tbo">TBO Compliance (BRANCH_SHARED)</button>
+              <button type="button" class="portal-tab" data-tab="prod">Branch Productivity (OWN_USER)</button>
+              <button type="button" class="portal-tab" data-tab="surprise" id="tab-surprise">Surprise Check (BSM_ONLY)</button>
+              <button type="button" class="portal-tab" data-tab="admin" id="tab-admin">Admin &amp; No-Code Builder (KP)</button>
+            </div>
+
+            <!-- Portal Workspace -->
+            <div class="portal-body">
+              <div class="role-banner" id="role-banner"></div>
+
+              <!-- TAB 1: TBO Monitoring (Dual Control) -->
+              <div id="panel-tbo">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+                  <div style="font-size:0.86rem;color:var(--text-secondary);">
+                    <strong>Module:</strong> <code>MOD_TBO</code> &bull; Automated email triggers fire when due date &le; 3 days.
+                  </div>
+                  <div id="bsm-bulk-wrap" hidden>
+                    <button type="button" class="mini-btn mini-btn-ok" id="btn-bulk-approve">Bulk Approve All Pending</button>
+                  </div>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table" style="margin-top:0;">
+                    <thead>
+                      <tr>
+                        <th>Ref ID</th>
+                        <th>Branch</th>
+                        <th>Document Type (Dummy)</th>
+                        <th>Due Date</th>
+                        <th>Workflow Status</th>
+                        <th>Notes / Remarks</th>
+                        <th>Allowed Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbo-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- TAB 2: OWN_USER Visibility Demo -->
+              <div id="panel-prod" hidden>
+                <p style="margin-top:0;font-size:0.88rem;color:var(--text-secondary);" id="prod-desc"></p>
+                <div class="table-scroll">
+                  <table class="data-table" style="margin-top:8px;">
+                    <thead>
+                      <tr>
+                        <th>Entry ID</th>
+                        <th>Owner</th>
+                        <th>Branch</th>
+                        <th>Activity Category (Dummy)</th>
+                        <th>Logged Minutes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="prod-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- TAB 3: BSM_ONLY Visibility Demo -->
+              <div id="panel-surprise" hidden>
+                <div id="surprise-locked" hidden style="padding:18px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b;font-size:0.9rem;">
+                  <strong>Access Restricted (<code>BSM_ONLY</code>):</strong> Server-side RBAC in <code>Code.gs</code> blocks Maker (BSO) accounts from loading or mutating manager-only assurance modules. Switch to <strong>Checker (BSM)</strong> or <strong>Head Office (KP)</strong> to inspect.
+                </div>
+                <div id="surprise-content" hidden>
+                  <p style="margin-top:0;font-size:0.88rem;color:var(--text-secondary);">
+                    Visible exclusively to <strong>Branch Service Managers (BSM)</strong> and <strong>Head Office (KP)</strong>. Covers cash vault spot checks and sensitive supervisory checklists.
+                  </p>
+                  <div class="table-scroll">
+                    <table class="data-table" style="margin-top:8px;">
+                      <thead>
+                        <tr>
+                          <th>Check ID</th>
+                          <th>Branch</th>
+                          <th>Checklist Item (Dummy)</th>
+                          <th>Visibility Rule</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><code>SC-201</code></td>
+                          <td>BR-01 Metro</td>
+                          <td>Vault Dual-Custody Key Verification</td>
+                          <td><span class="badge-inline badge-info">BSM_ONLY</span></td>
+                          <td><span class="badge-inline badge-ok">Verified</span></td>
+                        </tr>
+                        <tr>
+                          <td><code>SC-202</code></td>
+                          <td>BR-01 Metro</td>
+                          <td>Teller End-of-Day Cash Reconciliation Spot Check</td>
+                          <td><span class="badge-inline badge-info">BSM_ONLY</span></td>
+                          <td><span class="badge-inline badge-warn">Scheduled</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: KP Admin & No-Code Visual Column Builder -->
+              <div id="panel-admin" hidden>
+                <div id="admin-locked" hidden style="padding:18px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#991b1b;font-size:0.9rem;">
+                  <strong>Admin Privileges Required (<code>KP</code>):</strong> Module schema editing, multi-column bulk updates, and user registry governance are restricted to Head Office admins. Switch to <strong>Head Office (KP)</strong> to preview.
+                </div>
+                <div id="admin-content" hidden>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+                    <div>
+                      <h3 style="margin:0 0 8px;font-size:0.95rem;color:var(--navy);">Visual Column Builder (No-Code Schema)</h3>
+                      <p style="margin:0 0 10px;font-size:0.83rem;color:var(--text-secondary);">
+                        Configure fields for <code>MOD_TBO</code> directly from the UI—syncs new headers to <code>PortalData</code> without breaking existing records:
+                      </p>
+                      <div id="schema-list"></div>
+                      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                        <input type="text" id="new-col-name" class="inline-input" placeholder="e.g. Escalation_Tier" />
+                        <select id="new-col-type" class="inline-input" style="width:110px;">
+                          <option value="text">text</option>
+                          <option value="date">date</option>
+                          <option value="number">number</option>
+                          <option value="select">select</option>
+                        </select>
+                        <button type="button" class="mini-btn mini-btn-primary" id="btn-add-col">+ Add Field</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3 style="margin:0 0 8px;font-size:0.95rem;color:var(--navy);">Head Office Governance Controls</h3>
+                      <div class="schema-row">
+                        <div style="flex:1;">
+                          <strong>Bulk Updater by Match (&ge;2 Keys)</strong>
+                          <div style="font-size:0.78rem;color:var(--text-muted);">Paste Excel/Sheet rows matching <code>Branch + Ref_ID</code> to batch-update target columns across 21 branches.</div>
+                        </div>
+                        <button type="button" class="mini-btn" id="btn-sim-bulk-match">Simulate Match</button>
+                      </div>
+                      <div class="schema-row">
+                        <div style="flex:1;">
+                          <strong>User Registry &amp; Anti-Self-Lockout</strong>
+                          <div style="font-size:0.78rem;color:var(--text-muted);">Active Admin: <code>ho.ops@corp-demo.internal</code> (Self-disable/delete blocked by server guard).</div>
+                        </div>
+                        <button type="button" class="mini-btn mini-btn-danger" disabled title="Server blocks KP from deactivating own account">Protected</button>
+                      </div>
+                      <div class="schema-row">
+                        <div style="flex:1;">
+                          <strong>Data Request Broadcast</strong>
+                          <div style="font-size:0.78rem;color:var(--text-muted);">Dispatch structured ad-hoc tickets to <code>ALL</code> branches or selected branch codes.</div>
+                        </div>
+                        <button type="button" class="mini-btn" id="btn-sim-request">Issue Ticket</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Audit Trail Panel -->
+              <div class="audit-panel">
+                <h3>
+                  <span>Live <code>AuditLog</code> Stream (<code>PortalConfig</code>)</span>
+                  <button type="button" class="mini-btn" id="btn-reset-demo">Reset Prototype Data</button>
+                </h3>
+                <div class="audit-log-box" id="audit-log-box" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <p class="caption-note">
+            Disclaimer: This interactive widget runs locally in your browser using 100% synthetic dummy records to illustrate the architecture and workflow rules of the active prototype. No live corporate backend or customer data is connected.
+          </p>
+        </div>
+
+        <!-- TOOLS & CAPABILITIES -->
+        <div class="prose-block">
+          <h2>Tools &amp; Capabilities Applied</h2>
+          <div class="pill-group">
+            <span class="pill">Google Apps Script (HtmlService)</span>
+            <span class="pill">Google Sheets Dual-Layer Backend</span>
+            <span class="pill">Maker&ndash;Checker Dual Control</span>
+            <span class="pill">Role-Based Access Control (RBAC)</span>
+            <span class="pill">No-Code Parameterized Architecture</span>
+            <span class="pill">Audit Trail Design</span>
+            <span class="pill">Automated Email Triggers</span>
+            <span class="pill">Business Continuity (Cold Fallback)</span>
+          </div>
+        </div>
+
+        <div class="case-nav-footer">
+          <a href="15-internal-sql-excel-training.html" class="btn btn-secondary">&larr; Prev: Internal Data Training</a>
+          <a href="../index.html#archive" class="btn btn-primary">Back to Archive &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h2 class="footer-title">Let&rsquo;s Connect</h2>
+        <p class="footer-text">Open to discussions on data analytics, operational transformation, and practical AI adoption.</p>
+        <div class="footer-links">
+          <a href="mailto:dimasrafly17@gmail.com">dimasrafly17@gmail.com</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://www.linkedin.com/in/dimas-rafly/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span class="dot" aria-hidden="true">&bull;</span>
+          <a href="https://github.com/DimasRafly" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Confidentiality note: All case studies, diagrams, and interactive simulations on this site use sanitized descriptions and synthetic dummy data. No proprietary schemas or customer records are disclosed.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const INITIAL_TBO = [
+        {
+          id: 'TBO-1041',
+          branch: 'BR-01 Metro',
+          doc: 'Corporate Tax ID Update (Synthetic)',
+          due: 'Due in 2 days (Email Alert)',
+          urgent: true,
+          status: 'Not Yet',
+          note: 'Awaiting signed scan from customer'
+        },
+        {
+          id: 'TBO-1042',
+          branch: 'BR-01 Metro',
+          doc: 'Beneficial Owner Declaration Form',
+          due: 'Due in 6 days',
+          urgent: false,
+          status: 'Pending Approval',
+          note: 'Uploaded by BSO-01 for BSM verification'
+        },
+        {
+          id: 'TBO-1043',
+          branch: 'BR-01 Metro',
+          doc: 'Account Opening Mandate Addendum',
+          due: 'Due in 11 days',
+          urgent: false,
+          status: 'On Progress',
+          note: 'Customer scheduled branch visit'
+        },
+        {
+          id: 'TBO-2018',
+          branch: 'BR-07 West',
+          doc: 'Deed of Amendment Copy (Synthetic)',
+          due: 'Due in 4 days',
+          urgent: false,
+          status: 'Done',
+          note: 'Verified & approved by BR-07 BSM'
+        }
+      ];
+
+      const PROD_DATA = [
+        { id: 'PRD-501', owner: 'BSO-01', branch: 'BR-01 Metro', activity: 'Customer Onboarding & KYC', mins: 140 },
+        { id: 'PRD-502', owner: 'BSO-01', branch: 'BR-01 Metro', activity: 'TBO Follow-up & Audit Prep', mins: 75 },
+        { id: 'PRD-503', owner: 'BSO-02', branch: 'BR-01 Metro', activity: 'Time Deposit Maintenance', mins: 165 },
+        { id: 'PRD-504', owner: 'BSO-09', branch: 'BR-07 West', activity: 'Complaint Handling & Support', mins: 120 }
+      ];
+
+      const INITIAL_SCHEMA = [
+        { name: 'Ref_ID', type: 'text' },
+        { name: 'Document_Type', type: 'text' },
+        { name: 'Due_Date', type: 'date' },
+        { name: 'Workflow_Status', type: 'select' },
+        { name: 'Remarks', type: 'text' }
+      ];
+
+      const ROLES = {
+        BSO: {
+          name: 'BSO-01 • Maker (Frontliner)',
+          meta: 'bso.01@corp-demo.internal • Active Branch: BR-01 Metro • Scope: Branch Only',
+          banner: '<strong>Maker View (BSO):</strong> You can move TBO items from <em>Not Yet &rarr; On Progress</em> and <em>Submit for Approval</em>. Direct closure to <strong>Done</strong> is blocked to enforce dual control.'
+        },
+        BSM: {
+          name: 'BSM-01 • Checker (Branch Service Manager)',
+          meta: 'bsm.01@corp-demo.internal • Active Branch: BR-01 Metro • Scope: Branch Approver',
+          banner: '<strong>Checker View (BSM):</strong> Review pending Maker submissions via the in-app badge (single or bulk). Approving marks items <strong>Done</strong>; rejecting returns them to <strong>On Progress</strong> with a mandatory remark.'
+        },
+        KP: {
+          name: 'HO-Admin • Head Office (KP)',
+          meta: 'ho.ops@corp-demo.internal • Scope: All 21 Branches (Cross-Branch Oversight)',
+          banner: '<strong>Head Office View (KP):</strong> Full visibility across all branches, access to <code>BSM_ONLY</code> checklists, No-Code Visual Column Builder, multi-key bulk updater, and Data Request tickets.'
+        }
+      };
+
+      let state = {
+        role: 'BSO',
+        tab: 'tbo',
+        tbo: [],
+        schema: [],
+        audit: []
+      };
+
+      function nowStamp() {
+        const d = new Date();
+        return d.toTimeString().slice(0, 8);
+      }
+
+      function resetState() {
+        state.tbo = INITIAL_TBO.map((r) => ({ ...r }));
+        state.schema = INITIAL_SCHEMA.map((c) => ({ ...c }));
+        state.audit = [
+          { time: '08:15:02', actor: 'HO-Admin (KP)', action: 'BULK_INSERT', detail: 'Loaded monthly TBO batch into MOD_TBO (21 branches)' },
+          { time: '09:42:19', actor: 'BSO-01 (BR-01)', action: 'SUBMIT_APPROVAL', detail: 'TBO-1042 submitted for BSM verification' }
+        ];
+        renderAll();
+      }
+
+      function logAudit(action, detail) {
+        const actorMap = {
+          BSO: 'BSO-01 (BR-01)',
+          BSM: 'BSM-01 (BR-01)',
+          KP: 'HO-Admin (KP)'
+        };
+        state.audit.unshift({
+          time: nowStamp(),
+          actor: actorMap[state.role],
+          action,
+          detail
+        });
+      }
+
+      function statusBadge(status) {
+        if (status === 'Done') return '<span class="badge-inline badge-ok">Done (Verified)</span>';
+        if (status === 'Pending Approval') return '<span class="badge-inline badge-warn">Pending Approval</span>';
+        if (status === 'On Progress') return '<span class="badge-inline badge-info">On Progress</span>';
+        return '<span class="badge-inline badge-muted">Not Yet</span>';
+      }
+
+      function renderTopbar() {
+        const cfg = ROLES[state.role];
+        document.getElementById('demo-user-name').textContent = cfg.name;
+        document.getElementById('demo-user-meta').textContent = cfg.meta;
+        document.getElementById('role-banner').innerHTML = cfg.banner;
+
+        document.querySelectorAll('.role-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-role') === state.role);
+        });
+
+        const pendingCount = state.tbo.filter((r) => r.branch === 'BR-01 Metro' && r.status === 'Pending Approval').length;
+        const badgeEl = document.getElementById('bsm-badge');
+        badgeEl.textContent = pendingCount;
+        badgeEl.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+
+        const tabSurprise = document.getElementById('tab-surprise');
+        const tabAdmin = document.getElementById('tab-admin');
+        tabSurprise.classList.toggle('locked', state.role === 'BSO');
+        tabAdmin.classList.toggle('locked', state.role !== 'KP');
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.portal-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === state.tab);
+        });
+        ['tbo', 'prod', 'surprise', 'admin'].forEach((id) => {
+          document.getElementById('panel-' + id).hidden = state.tab !== id;
+        });
+      }
+
+      function renderTBO() {
+        const tbody = document.getElementById('tbo-tbody');
+        const visibleRows = state.role === 'KP'
+          ? state.tbo
+          : state.tbo.filter((r) => r.branch === 'BR-01 Metro');
+
+        const pendingLocal = visibleRows.filter((r) => r.status === 'Pending Approval').length;
+        const bulkWrap = document.getElementById('bsm-bulk-wrap');
+        bulkWrap.hidden = !(state.role === 'BSM' && pendingLocal > 0);
+
+        tbody.innerHTML = visibleRows.map((row) => {
+          let actionsHtml = '';
+
+          if (state.role === 'BSO') {
+            if (row.status === 'Not Yet') {
+              actionsHtml = `
+                <button type="button" class="mini-btn" data-act="progress" data-id="${row.id}">Start Progress</button>
+                <button type="button" class="mini-btn" disabled title="Dual Control: Only BSM Checker can set Done">Done (Locked)</button>
+              `;
+            } else if (row.status === 'On Progress') {
+              actionsHtml = `
+                <button type="button" class="mini-btn mini-btn-primary" data-act="submit" data-id="${row.id}">Submit for Approval</button>
+                <button type="button" class="mini-btn" disabled title="Dual Control: Only BSM Checker can set Done">Done (Locked)</button>
+              `;
+            } else if (row.status === 'Pending Approval') {
+              actionsHtml = `<span style="font-size:0.78rem;color:var(--text-muted);">Awaiting BSM review</span>`;
+            } else {
+              actionsHtml = `<span style="font-size:0.78rem;color:var(--accent-teal);">Closed by Checker</span>`;
+            }
+          } else if (state.role === 'BSM') {
+            if (row.status === 'Pending Approval') {
+              actionsHtml = `
+                <button type="button" class="mini-btn mini-btn-ok" data-act="approve" data-id="${row.id}">Approve &rarr; Done</button>
+                <button type="button" class="mini-btn mini-btn-danger" data-act="reject" data-id="${row.id}">Reject</button>
+              `;
+            } else if (row.status === 'Done') {
+              actionsHtml = `<span style="font-size:0.78rem;color:var(--accent-teal);">Approved</span>`;
+            } else {
+              actionsHtml = `<span style="font-size:0.78rem;color:var(--text-muted);">In Maker queue</span>`;
+            }
+          } else {
+            actionsHtml = `<span style="font-size:0.78rem;color:var(--text-muted);">Head Office Read / Audit</span>`;
+          }
+
+          const dueBadge = row.urgent
+            ? `<span class="badge-inline badge-danger">${row.due}</span>`
+            : `<span style="font-size:0.82rem;color:var(--text-secondary);">${row.due}</span>`;
+
+          return `
+            <tr>
+              <td><code>${row.id}</code></td>
+              <td>${row.branch}</td>
+              <td>${row.doc}</td>
+              <td>${dueBadge}</td>
+              <td>${statusBadge(row.status)}</td>
+              <td style="font-size:0.82rem;color:var(--text-secondary);">${row.note}</td>
+              <td>${actionsHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderProd() {
+        const desc = document.getElementById('prod-desc');
+        const tbody = document.getElementById('prod-tbody');
+        let rows = [];
+        if (state.role === 'BSO') {
+          rows = PROD_DATA.filter((r) => r.owner === 'BSO-01');
+          desc.innerHTML = '<strong>Visibility: <code>OWN_USER</code></strong> — As <strong>BSO-01</strong>, you only see your own productivity entries (colleagues&rsquo; rows in BR-01 are filtered out server-side).';
+        } else if (state.role === 'BSM') {
+          rows = PROD_DATA.filter((r) => r.branch === 'BR-01 Metro');
+          desc.innerHTML = '<strong>Branch Manager Oversight:</strong> As <strong>BSM-01</strong>, you view all frontliner productivity logs inside <strong>BR-01 Metro</strong> while other branches remain isolated.';
+        } else {
+          rows = PROD_DATA;
+          desc.innerHTML = '<strong>Head Office Consolidated View:</strong> As <strong>KP</strong>, you inspect network-wide entries across branches for dashboard aggregation and CSV export.';
+        }
+
+        tbody.innerHTML = rows.map((r) => `
+          <tr>
+            <td><code>${r.id}</code></td>
+            <td><strong>${r.owner}</strong></td>
+            <td>${r.branch}</td>
+            <td>${r.activity}</td>
+            <td>${r.mins} min</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderRestrictedPanels() {
+        const canSeeSurprise = state.role === 'BSM' || state.role === 'KP';
+        document.getElementById('surprise-locked').hidden = canSeeSurprise;
+        document.getElementById('surprise-content').hidden = !canSeeSurprise;
+
+        const isAdmin = state.role === 'KP';
+        document.getElementById('admin-locked').hidden = isAdmin;
+        document.getElementById('admin-content').hidden = !isAdmin;
+
+        if (isAdmin) {
+          const list = document.getElementById('schema-list');
+          list.innerHTML = state.schema.map((col, idx) => `
+            <div class="schema-row">
+              <span style="font-weight:600;color:var(--text-main);flex:1;">${idx + 1}. <code>${col.name}</code></span>
+              <span class="badge-inline badge-muted">${col.type}</span>
+              ${idx >= 5 ? `<button type="button" class="mini-btn mini-btn-danger" data-remove-col="${idx}">Remove</button>` : ''}
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderAudit() {
+        const box = document.getElementById('audit-log-box');
+        box.innerHTML = state.audit.map((entry) => `
+          <div class="audit-entry">
+            <span class="audit-time">[${entry.time}]</span>
+            <span class="audit-action">${entry.action}</span>
+            &mdash; <strong>${entry.actor}</strong>: ${entry.detail}
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderTopbar();
+        renderTabs();
+        renderTBO();
+        renderProd();
+        renderRestrictedPanels();
+        renderAudit();
+      }
+
+      // Event listeners
+      document.querySelectorAll('.role-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.role = btn.getAttribute('data-role');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.portal-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.getAttribute('data-tab');
+          renderAll();
+        });
+      });
+
+      document.getElementById('tbo-tbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const act = btn.getAttribute('data-act');
+        const id = btn.getAttribute('data-id');
+        const row = state.tbo.find((r) => r.id === id);
+        if (!row) return;
+
+        if (act === 'progress') {
+          row.status = 'On Progress';
+          row.note = 'Progress updated by BSO-01';
+          logAudit('UPDATE_PROGRESS', `${id} moved from Not Yet to On Progress`);
+        } else if (act === 'submit') {
+          row.status = 'Pending Approval';
+          row.note = 'Submitted by BSO-01 for BSM verification';
+          logAudit('SUBMIT_APPROVAL', `${id} queued for BSM approval (in-app badge updated)`);
+        } else if (act === 'approve') {
+          row.status = 'Done';
+          row.note = 'Verified & approved by BSM-01';
+          logAudit('APPROVE', `${id} validated and closed to Done`);
+        } else if (act === 'reject') {
+          const reason = window.prompt('Enter rejection remark for Maker (required):', 'Supporting document scan incomplete — please re-upload');
+          if (!reason || !reason.trim()) return;
+          row.status = 'On Progress';
+          row.note = 'Rejected by BSM-01: ' + reason.trim();
+          logAudit('REJECT', `${id} returned to On Progress — Remark: "${reason.trim()}"`);
+        }
+        renderAll();
+      });
+
+      document.getElementById('btn-bulk-approve').addEventListener('click', () => {
+        const targets = state.tbo.filter((r) => r.branch === 'BR-01 Metro' && r.status === 'Pending Approval');
+        if (targets.length === 0) return;
+        const ids = targets.map((t) => t.id);
+        targets.forEach((t) => {
+          t.status = 'Done';
+          t.note = 'Bulk approved by BSM-01';
+        });
+        logAudit('APPROVE', `Bulk approved ${ids.length} item(s): ${ids.join(', ')}`);
+        renderAll();
+      });
+
+      document.getElementById('btn-add-col').addEventListener('click', () => {
+        const input = document.getElementById('new-col-name');
+        const typeEl = document.getElementById('new-col-type');
+        const cleanName = input.value.trim().replace(/\s+/g, '_');
+        if (!cleanName) return;
+        state.schema.push({ name: cleanName, type: typeEl.value });
+        logAudit('UPDATE_MODULE', `Added field "${cleanName}" (${typeEl.value}) to MOD_TBO & synced PortalData header`);
+        input.value = '';
+        renderAll();
+      });
+
+      document.getElementById('schema-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-remove-col]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-remove-col'));
+        const removed = state.schema.splice(idx, 1)[0];
+        if (removed) {
+          logAudit('UPDATE_MODULE', `Removed custom field "${removed.name}" from MOD_TBO schema`);
+        }
+        renderAll();
+      });
+
+      document.getElementById('btn-sim-bulk-match').addEventListener('click', () => {
+        logAudit('BULK_UPDATE_MATCH', 'Matched 2-column key (Branch + Ref_ID) across synthetic paste batch; updated 12 target rows');
+        renderAudit();
+      });
+
+      document.getElementById('btn-sim-request').addEventListener('click', () => {
+        logAudit('DATA_REQUEST', 'Issued structured Data Request ticket to ALL 21 branches in DataRequests sheet');
+        renderAudit();
+      });
+
+      document.getElementById('btn-reset-demo').addEventListener('click', resetState);
+
+      resetState();
+    })();
+  </script>
+</body>
+</html>
